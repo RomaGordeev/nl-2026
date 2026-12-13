@@ -11,7 +11,7 @@ dotnet run --project Examples.fsproj
 
 Файлы `.fs` компилируются в составе проекта; `dotnet fsi script.fsx` не требуется.
 
-Docker (из `10-F#/1/src`):
+Docker (из `10-F#/01/src`):
 
 ```sh
 docker build -t fsharp-part1 .

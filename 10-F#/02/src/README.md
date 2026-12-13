@@ -3,7 +3,7 @@
 Требуется .NET SDK 10.0. Команды из корня репозитория:
 
 ```sh
-cd "10-F#/2/src"
+cd "10-F#/02/src"
 dotnet restore Examples.fsproj
 dotnet build Examples.fsproj
 dotnet run --project Examples.fsproj

@@ -3,7 +3,7 @@
 Требуется .NET SDK 10.0. Команды из корня репозитория:
 
 ```sh
-cd "10-F#/3/src"
+cd "10-F#/03/src"
 dotnet restore Examples.fsproj
 dotnet build Examples.fsproj
 dotnet run --project Examples.fsproj
@@ -13,7 +13,7 @@ dotnet run --project Examples.fsproj
 
 Порядок компиляции задан в `Examples.fsproj`: `Domain.fs` → `MathTools.fsi` → `MathTools.fs` → `Services.fs` → `examples.fs` → `Program.fs`. Сигнатура предшествует реализации. Пример `data.bin` создаёт временный файл из трёх байтов и удаляет его после закрытия потока.
 
-Отдельный пример NuGet (из `10-F#/3/src`):
+Отдельный пример NuGet (из `10-F#/03/src`):
 
 ```sh
 dotnet restore nuget-demo/PackageDemo.fsproj

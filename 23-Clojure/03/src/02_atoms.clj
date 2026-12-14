@@ -3,6 +3,7 @@
 (let [fs (doall (for [_ (range 1000)]
                   (future (swap! counter inc))))]
   (run! deref fs))
+(shutdown-agents)                 ; все future завершены, пул потоков больше не нужен: программа завершится сразу
 (println @counter)                ; всегда 1000
 (swap! counter + 10)
 (println @counter)

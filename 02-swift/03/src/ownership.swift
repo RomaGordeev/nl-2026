@@ -1,19 +1,19 @@
 // Передача владения: borrowing и consuming
-// Команда: swift -swift-version 6 code_3/ownership.swift
+// Команда: swift -swift-version 6 src/ownership.swift
 
 struct Token {
     let id: Int
 }
 
-func inspect(borrowing token: Token) {
-    print("читаю: \(token.id)")
+func inspect(_ t: borrowing Token) {
+    print("читаю: \(t.id)")
 }
 
-func take(consuming token: Token) {
-    print("забираю: \(token.id)")
+func take(_ t: consuming Token) {
+    print("забираю: \(t.id)")
 }
 
 let token = Token(id: 1)
-inspect(borrowing: token)
-take(consuming: token)
-print("после потребления: \(token.id)")
+inspect(token)   // borrowing: token остаётся владельцем
+take(token)      // consuming: владение передано
+// inspect(token) // ошибка: token уже потреблён

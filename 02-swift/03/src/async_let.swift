@@ -1,5 +1,5 @@
 // async let: параллельное выполнение нескольких задач
-// Команда: swiftc -swift-version 6 -parse-as-library code_3/async_let.swift -o .build/async_let && ./.build/async_let
+// Команда: swiftc -swift-version 6 -parse-as-library src/async_let.swift -o .build/async_let && ./.build/async_let
 
 func loadA() async -> String { "A" }
 func loadB() async -> String { "B" }

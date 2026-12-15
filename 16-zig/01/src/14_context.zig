@@ -1,5 +1,9 @@
 const std = @import("std");
 
+// Counter — структура с состоянием value и методом next.
+// Вместо capturing closure контекст хранится в полях структуры и передаётся
+// явно через self: *Counter. counter.next() эквивалентно Counter.next(&counter).
+// Метод не захватывает локальные переменные внешней функции.
 const Counter = struct {
     value: i32,
 

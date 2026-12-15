@@ -1,16 +1,14 @@
 // 15_sets.zig — множества: HashMap(K, void), EnumSet, StaticBitSet
 // Запуск: zig test 15_sets.zig   /   zig run 15_sets.zig
 //
-// ВАЖНО: код дословный, как в конспекте (§34, §35). В Zig 0.17.0 методов
-// initEmpty() у EnumSet и StaticBitSet уже нет (используйте .init(.{}) и
-// .empty), поэтому этот файл не компилируется — это расхождение слайда
-// с реальным API. Проверяйте на negative/ и остальных примерах.
+// Целевая версия примера: Zig 0.17.0.
+// Пустые множества: EnumSet.init(.{}) и StaticBitSet.empty.
 const std = @import("std");
 
-fn demo() !void {
+fn demo(allocator: std.mem.Allocator) !void {
     // Слайд 34: множество через HashMap(K, void).
     var set = std.AutoHashMap(u32, void)
-        .init(std.testing.allocator);
+        .init(allocator);
     defer set.deinit();
 
     try set.put(7, {});
@@ -24,23 +22,30 @@ fn demo() !void {
 
     // Слайд 35: EnumSet и битовые множества.
     const Color = enum { red, green, blue };
-    var colors = std.EnumSet(Color).initEmpty();
+    var colors = std.EnumSet(Color).init(.{});
+    try std.testing.expect(!colors.contains(.red));
+    try std.testing.expect(!colors.contains(.green));
+    try std.testing.expect(!colors.contains(.blue));
     colors.insert(.red);
     colors.insert(.blue);
     try std.testing.expect(colors.contains(.red));
+    try std.testing.expect(colors.contains(.blue));
+    try std.testing.expect(!colors.contains(.green));
 
-    var bits = std.StaticBitSet(64).initEmpty();
+    var bits: std.StaticBitSet(64) = .empty;
+    try std.testing.expectEqual(@as(usize, 0), bits.count());
     bits.set(5);
     try std.testing.expect(bits.isSet(5));
+    try std.testing.expectEqual(@as(usize, 1), bits.count());
 
     std.debug.print("contains(red)={}, isSet(5)={}\n",
         .{ colors.contains(.red), bits.isSet(5) });
 }
 
 pub fn main() !void {
-    try demo();
+    try demo(std.heap.page_allocator);
 }
 
 test "множества: §34 и §35 конспекта" {
-    try demo();
+    try demo(std.testing.allocator);
 }

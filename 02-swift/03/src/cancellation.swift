@@ -1,5 +1,5 @@
 // Отмена задач: кооперативная проверка флага
-// Команда: swiftc -swift-version 6 -parse-as-library code_3/cancellation.swift -o .build/cancellation && ./.build/cancellation
+// Команда: swiftc -swift-version 6 -parse-as-library src/cancellation.swift -o .build/cancellation && ./.build/cancellation
 
 @main
 struct Demo {

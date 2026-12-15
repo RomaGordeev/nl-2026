@@ -1,9 +1,19 @@
+module Examples
+
+// Run from this directory: dotnet run --project Examples.fsproj
+
 open System
 open System.IO
 
 // ============================================================
 // 1. Collections: List, Array, Seq, Set, Map
 // ============================================================
+
+let data = [ 1; 2; 3; 4 ]
+data
+|> List.filter (fun x -> x % 2 = 0)
+|> List.map (fun x -> x * x)
+|> printfn "%A"
 
 let numbers = [ 1; 2; 3; 4; 5 ]
 
@@ -13,6 +23,8 @@ let oddSquares =
     |> List.map (fun x -> x * x)
 
 printfn "Odd squares: %A" oddSquares
+let sum = List.sum oddSquares
+printfn "Sum: %d" sum
 
 let array = [| 10; 20; 30 |]
 array[1] <- 99
@@ -31,12 +43,14 @@ printfn "Ann age: %A" (Map.tryFind "Ann" ages)
 // 2. Console and file I/O
 // ============================================================
 
-let path = "fsharp-demo.txt"
-File.WriteAllText(path, "Hello from F#!")
+printf "Имя: "
+let name = Console.ReadLine()
+let path = "hello.txt"
+File.WriteAllText(path, $"Привет, {name}!")
 let text = File.ReadAllText(path)
 printfn "File contents: %s" text
 
-let readFirstLine path =
+let readFirstLine (path: string) =
     use reader = new StreamReader(path)
     reader.ReadLine()
 
@@ -47,7 +61,7 @@ printfn "First line: %s" firstLine
 // 3. Async / task / parallelism
 // ============================================================
 
-let countChars path =
+let countChars (path: string) =
     task {
         let! text = File.ReadAllTextAsync path
         return text.Length
@@ -177,3 +191,15 @@ let time = 10.0<s>
 let speed = distance / time
 
 printfn "Speed: %A" speed
+
+// Final slide: a discriminated union and pattern matching.
+type Result<'T> = Ok of 'T | Error of string
+let handle value =
+    match value with
+    | Ok x -> printfn "Готово: %A" x
+    | Error msg -> printfn "Ошибка: %s" msg
+handle (Ok 42)
+handle (Error "нет доступа")
+
+[<EntryPoint>]
+let main _ = 0

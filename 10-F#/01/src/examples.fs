@@ -1,5 +1,6 @@
-// F# examples for presentation "F# - history, launch, types and functions"
-// Run with: dotnet fsi fsharp_examples_by_example.fsx
+module Examples
+
+// Run from this directory: dotnet run --project Examples.fsproj
 
 open System
 open System.IO
@@ -10,6 +11,10 @@ let names = [ "Анна"; "Игорь" ]
 names
 |> List.map (fun n -> $"Привет, {n}")
 |> List.iter (printfn "%s")
+
+let square x = x * x
+let squares = [1..5] |> List.map square
+printfn "%A" squares
 
 // 2. Types and variables
 let age = 20                 // int
@@ -56,9 +61,9 @@ let result =
 printfn "outer x = %d" x       // 10
 printfn "result = %d" result   // 21
 
-let mutable counter = 0
-counter <- counter + 1
-printfn "counter = %d" counter
+let mutable count = 0
+count <- count + 1
+printfn "counter = %d" count
 
 // 6. Passing values and resource lifetime
 let u1 = { Name = "Ada"; Age = 20 }
@@ -66,7 +71,7 @@ let u2 = { u1 with Age = 21 }  // new record, u1 is not changed
 printfn "u1=%A" u1
 printfn "u2=%A" u2
 
-let readFirstLine path =
+let readFirstLine (path: string) =
     use reader = File.OpenText(path)
     reader.ReadLine()
 
@@ -129,14 +134,15 @@ printfn "fact 5 = %d" (fact 5)
 printfn "factTail 5 = %d" (factTail 5)
 
 // 11. Closures
-let makeCounter start =
+let counter start =
     let mutable n = start
     fun () ->
         n <- n + 1
         n
 
-let c1 = makeCounter 0
-let c2 = makeCounter 100
+// Each closure captures its own mutable state.
+let c1 = counter 0
+let c2 = counter 100
 printfn "c1=%d c1=%d c2=%d" (c1()) (c1()) (c2())
 
 // 12. Discriminated union and pattern matching
@@ -151,3 +157,6 @@ let handle value =
 
 handle (Ok "данные обработаны")
 handle (Error "нет доступа")
+
+[<EntryPoint>]
+let main _ = 0

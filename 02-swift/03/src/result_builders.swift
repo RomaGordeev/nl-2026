@@ -1,5 +1,5 @@
 // Result builders: декларативные DSL
-// Команда: swift -swift-version 6 code_3/result_builders.swift
+// Команда: swift -swift-version 6 src/result_builders.swift
 
 @resultBuilder
 struct Paragraphs {

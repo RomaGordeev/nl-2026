@@ -1,5 +1,5 @@
 // Copy-on-Write: общий буфер до первой мутации
-// Команда: swift -swift-version 6 code_3/copy_on_write.swift
+// Команда: swift -swift-version 6 src/copy_on_write.swift
 
 func address(of array: [Int]) -> Int {
     array.withUnsafeBufferPointer { pointer in

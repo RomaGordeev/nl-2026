@@ -1,16 +1,16 @@
 // Слайд 9: Виртуальная машина (JVM) — Байт-код и inline value-классы
 
-// Value-класс оборачивает примитив без выделения объекта в куче JVM
+// В байт-коде хранится как примитив long, но боксится при использовании
+// как nullable (UserId?), параметр дженерика (List<UserId>) или интерфейс/Any.
 @JvmInline
 value class UserId(val id: Long) {
     fun isValid(): Boolean = id > 0
 }
 
-class AppConfig {
+class AppRuntime {
     companion object {
-        // @JvmStatic генерирует настоящий статический метод в байт-коде JVM
         @JvmStatic
-        fun jvmInfo(): String {
+        fun vmInfo(): String {
             val vmName = System.getProperty("java.vm.name")
             val vmVersion = System.getProperty("java.version")
             return "$vmName (JDK $vmVersion)"
@@ -20,6 +20,7 @@ class AppConfig {
 
 fun main() {
     val uid = UserId(1024L)
-    println("UserId валиден: ${uid.isValid()} (в байт-коде хранится как примитив long)")
-    println("Среда исполнения: ${AppConfig.jvmInfo()}")
+    val boxed: Any = uid // Здесь происходит боксинг в объект-обёртку в куче
+    println("UserId валиден: ${uid.isValid()} | boxed=$boxed")
+    println("Среда исполнения: ${AppRuntime.vmInfo()}")
 }

@@ -4,19 +4,15 @@ import java.lang.ref.WeakReference
 class CacheItem(val name: String)
 
 fun main() {
-    val runtime = Runtime.getRuntime()
-    val usedBefore = (runtime.totalMemory() - runtime.freeMemory()) / 1024
-
-    // Создаём объект и оборачиваем в слабую ссылку (не удерживает объект от GC)
-    var strongRef: CacheItem? = CacheItem("Временный буфер данных")
+    var strongRef: CacheItem? = CacheItem("Временный буфер")
     val weakRef = WeakReference(strongRef)
 
     println("До очистки: объект в кэше = ${weakRef.get()?.name}")
-    println("Используемая память: ~${usedBefore} КБ")
 
     // Обнуляем сильную ссылку — объект становится кандидатом на удаление GC
     strongRef = null
-    System.gc() // Подсказка виртуальной машине запустить сборку мусора
+    // System.gc() — лишь подсказка JVM, а не гарантия немедленной сборки мусора
+    System.gc()
 
-    println("После потери сильной ссылки объект будет автоматически удалён GC.")
+    println("После System.gc(): в кэше = ${weakRef.get()?.name ?: "очищено GC"}")
 }

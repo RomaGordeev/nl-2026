@@ -1,5 +1,5 @@
 // Группы задач: withTaskGroup
-// Команда: swiftc -swift-version 6 -parse-as-library code_3/task_groups.swift -o .build/task_groups && ./.build/task_groups
+// Команда: swiftc -swift-version 6 -parse-as-library src/task_groups.swift -o .build/task_groups && ./.build/task_groups
 
 @main
 struct Demo {

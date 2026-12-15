@@ -1,5 +1,5 @@
 // actor: изоляция изменяемого состояния
-// Команда: swiftc -swift-version 6 -parse-as-library code_3/actors.swift -o .build/actors && ./.build/actors
+// Команда: swiftc -swift-version 6 -parse-as-library src/actors.swift -o .build/actors && ./.build/actors
 
 actor Counter {
     private var value = 0

@@ -1,4 +1,4 @@
-import scala.concurrent.{Future, Await}
+import scala.concurrent.{Future, Await, blocking}
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.duration.*
 
@@ -6,12 +6,14 @@ import scala.concurrent.duration.*
 def futureCompositionDemo(): Unit =
 
   def loadName(id: Int): Future[String] = Future {
-    Thread.sleep(200)
+    // Учебная имитация ожидания внешних данных.
+    blocking { Thread.sleep(200) }
     s"student-$id"
   }
 
   def loadScore(id: Int): Future[Int] = Future {
-    Thread.sleep(200)
+    // Учебная имитация ожидания внешних данных.
+    blocking { Thread.sleep(200) }
     70 + id
   }
 

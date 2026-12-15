@@ -8,6 +8,7 @@ examples = [
     "10_operations.jl",
     "11_conversion.jl",
     "12_collections.jl",
+    "12_set.jl",
     "13_scope_demo.jl",
     "13_hard_local.jl",
     "14_functions.jl",

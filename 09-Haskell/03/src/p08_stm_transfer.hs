@@ -1,11 +1,14 @@
 module Main where
 import Control.Concurrent.STM
 transfer :: Int -> TVar Int -> TVar Int -> STM ()
-transfer amount from to = do
-  balance <- readTVar from
-  check (balance >= amount)
-  modifyTVar' from (subtract amount)
-  modifyTVar' to (+ amount)
+transfer amount from to
+  | amount < 0 =
+      throwSTM (userError "transfer: amount must be non-negative")
+  | otherwise = do
+      balance <- readTVar from
+      check (balance >= amount)
+      modifyTVar' from (subtract amount)
+      modifyTVar' to (+ amount)
 takeEither :: TQueue a -> TQueue a -> STM a
 takeEither left right = readTQueue left `orElse` readTQueue right
 main :: IO ()
@@ -22,3 +25,4 @@ main = do
   right <- newTQueueIO
   atomically (writeTQueue right "right")
   atomically (takeEither left right) >>= putStrLn
+

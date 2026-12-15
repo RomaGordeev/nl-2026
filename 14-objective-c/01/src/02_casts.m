@@ -4,13 +4,16 @@
 int main(void) {
     @autoreleasepool {
         // [implicit]
-        int      i  = 7;
-        double   d  = i;            // неявное расширение int -> double
-        double   pi = 3.99;
-        int      t  = (int)pi;      // явное приведение: дробная часть отбрасывается
-        int      big = 300;
-        char     c  = (char)big;    // сужение: 300 mod 256 = 44
-        unsigned u  = (unsigned)-1; // 4294967295
+        int           i   = 7;
+        double        d   = i;                  // неявное расширение int -> double
+        double        pi  = 3.99;
+        int           t   = (int)pi;            // явное приведение: дробная часть отбрасывается
+        int           big = 300;
+        unsigned char c   = (unsigned char)big; // сужение по модулю 256: 300 -> 44
+                                                // с (char)big результат зависит от реализации:
+                                                // char может быть знаковым, а сужение значения, не
+                                                // помещающегося в знаковый тип, определяется реализацией
+        unsigned      u   = (unsigned)-1;       // 4294967295
         printf("d=%.1f t=%d c=%d u=%u\n", d, t, c, u);
         printf("7/2=%d  (double)7/2=%.1f\n", 7 / 2, (double)7 / 2);
         // [/implicit]

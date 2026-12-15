@@ -1,5 +1,5 @@
 # Владение и передача владения
-proc takeOwnership(s: sink string) =
+proc takeOwnership*(s: sink string) =
   echo "Получено владение строкой: '", s, "'"
 
 proc run*() =
@@ -7,7 +7,7 @@ proc run*() =
   var myStr = "hello"
   echo "До вызова: myStr = '", myStr, "'"
   takeOwnership(myStr)
-  echo "После вызова (перемещена): myStr = '", myStr, "'"
+  echo "После передачи копии: myStr = '", myStr, "'"
 
 when isMainModule:
   run()

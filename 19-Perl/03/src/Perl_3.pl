@@ -71,6 +71,7 @@ use Scalar::Util qw(weaken);
 # Слайд 7: Ввод-вывод - Консоль (STDIN, chomp, say)
 # (Закомментировано интерактивное чтение, чтобы скрипт не блокировался при запуске в ожидании ввода)
 =pod
+
 {
     use strict;
     use warnings;
@@ -81,63 +82,17 @@ use Scalar::Util qw(weaken);
     chomp $name;
     say "Hello, $name!";
 }
+
 =cut
 
 # Слайд 8: Ввод-вывод - Файлы (чтение из файла)
-=pod
-{
-    use strict;
-    use warnings;
-
-    my $file = "data.txt";
-    open my $fh, "<", $file
-        or die "Cannot open $file: $!";
-
-    while (my $line = <$fh>) {
-        print $line;
-    }
-
-    close $fh
-        or die "Cannot close $file: $!";
-}
-=cut
+# Запускаемый пример со слайда: 08_read_file.pl (читает data.txt рядом со скриптом)
 
 # Слайд 9: Ввод-вывод - Запись в файл (режим добавления >>)
-=pod
-{
-    use strict;
-    use warnings;
-
-    open my $fh, ">>", "log.txt"
-        or die "Cannot open log: $!";
-
-    print {$fh} "Program started\n"
-        or die "Cannot write log: $!";
-
-    close $fh
-        or die "Cannot close log: $!";
-}
-=cut
+# Запускаемый пример со слайда: 09_write_file.pl (дописывает строку в log.txt)
 
 # Слайд 10: Конкурентность и параллелизм (fork и waitpid)
-=pod
-{
-    use strict;
-    use warnings;
-
-    my $pid = fork();
-    die "fork failed: $!"
-        unless defined $pid;
-
-    if ($pid == 0) {
-        print "Child process\n";
-        exit 0;
-    }
-
-    waitpid($pid, 0);
-    print "Parent process\n";
-}
-=cut
+# Запускаемый пример со слайда: 10_fork.pl (Linux/macOS или Docker, на Windows fork нет)
 
 # Слайд 11: Парадигмы - ООП (пакеты, bless, методы)
 {

@@ -17,5 +17,19 @@ proc run*() =
   of 1..5: echo "от 1 до 5"
   else: echo "другое"
 
+  # Слайд 14. Компилятор выбирает одну из двух ветвей.
+  when defined(release):
+    echo "release"
+  else:
+    echo "debug"
+
+  # Первая подходящая пара завершает оба цикла.
+  block outer:
+    for i in 0..10:
+      for j in 0..10:
+        if i * j == 20:
+          echo i, " ", j
+          break outer
+
 when isMainModule:
   run()

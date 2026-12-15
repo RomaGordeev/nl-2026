@@ -2,6 +2,15 @@
 use strict;
 use warnings;
 
+# Модуль MathTools.pm лежит в том же каталоге, что и скрипт.
+# С Perl 5.26 текущий каталог не входит в @INC автоматически, поэтому путь
+# добавляем явно: так `perl main.pl` работает из любого каталога.
+use FindBin;
+use lib $FindBin::Bin;
+
+# Слайд 12: импорт только перечисленных имён из @EXPORT_OK
+use MathTools qw(square divide);
+
 # ==============================================================================
 # 01. Flow Control: Conditions (Слайд 1, 2, 3)
 # ==============================================================================
@@ -80,11 +89,13 @@ print "$x\n";     # 10
 
 # Использование die и warn при работе с файлами (Слайд 7)
 # (Закомментировано, чтобы не вызывать ошибку отсутствия файла при запуске)
-=kw
+=pod
+
 my $file = "data.txt";
 open my $fh, "<", $file or die "Cannot open $file: $!";
 warn "File is empty\n" if -z $file;
 close $fh;
+
 =cut
 
 # Перехват ошибок через eval (Слайд 8)
@@ -99,48 +110,30 @@ if ($@) {
     print "$result\n";
 }
 
-# Проверка предусловий в функции (Слайд 9)
-sub divide {
-    my ($dividend, $divisor) = @_;
-    die "Division by zero\n" if $divisor == 0;
-    return $dividend / $divisor;
-}
+# Проверка предусловий в функции (Слайд 9): сама проверка живёт в MathTools::divide
+print divide(10, 2), "\n";    # 5
 
-print divide(10, 2), "\n";
-
-# Автоматический тест с Test::More (Слайд 9)
-# use Test::More tests => 1;
-# is(divide(10, 2), 5, "division works");
+# Автоматический тест вместо ручной проверки (Слайд 9): см. t/divide.t
+# Запуск: perl t/divide.t   (или prove t)
 
 
 # ==============================================================================
 # 05. Packages, Modules & Exporter (Слайды 10, 11, 12)
 # ==============================================================================
 
-# Объявление пакета MathTools с поддержкой Exporter (Слайды 10-12)
-package MathTools;
-use strict;
-use warnings;
-use Exporter 'import';
+# Модуль MathTools.pm (слайды 10-12):
+#   package MathTools;                 — своё пространство имён;
+#   use Exporter 'import';             — механизм экспорта;
+#   our @EXPORT_OK = qw(square divide);— импорт только по запросу;
+#   завершающая 1;                     — признак успешной загрузки.
+#
+# Здесь модуль уже подключён в начале файла: use MathTools qw(square divide);
 
-our @EXPORT_OK = qw(square);
+# Прямой вызов через полное имя работает и без импорта (Слайды 10, 11)
+print MathTools::square(4), "\n";    # 16
 
-sub square {
-    my ($x) = @_;
-    return $x * $x;
-}
-
-1; # Возвращает истинное значение при загрузке пакета/модуля
-
-# Использование пакета из другого пространства имён (Слайды 10-12)
-package main;
-
-# Прямой вызов через полное имя (Слайды 10, 11)
-print MathTools::square(4), "\n";
-
-# Использование экспортируемой функции (Слайд 12)
-# MathTools->import('square');
-# print square(4), "\n";
+# Вызов импортированного имени (Слайд 12)
+print square(4), "\n";               # 16
 
 
 # ==============================================================================
@@ -149,11 +142,13 @@ print MathTools::square(4), "\n";
 
 # Фрагмент, объединяющий условия, ошибки и модули (Слайд 13)
 sub integration_demo {
-    my $input = $ARGV[0] // "5"; # значение по умолчанию для демонстрации
+    # Как на слайде: без аргумента подставляется пустая строка, и проверка ниже
+    # отбрасывает её как не-число — это и есть демонстрация ветки ошибки.
+    my $input = $ARGV[0] // "";
 
     my $res = eval {
         die "Not a number\n" unless $input =~ /^-?\d+$/;
-        MathTools::square($input);
+        square($input);
     };
 
     if ($@) {
@@ -163,4 +158,6 @@ sub integration_demo {
     }
 }
 
+# Без аргумента:            perl main.pl     → Error: Not a number
+# С числом:                 perl main.pl 7   → Result: 49
 integration_demo();

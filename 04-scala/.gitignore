@@ -1,0 +1,6 @@
+.scala-build/
+.bsp/
+01/src/data/result.txt
+01/src/data/summary.txt
+03/src/data/summary.txt
+03/src/data/passed.txt

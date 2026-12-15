@@ -5,6 +5,7 @@ import p02_operations
 import p03_typecast
 import p04_scope
 import p05_ownership
+import p05_move
 import p06_functions
 import p07_recursion
 import p08_closures
@@ -17,6 +18,7 @@ proc main() =
   p03_typecast.run();     echo ""
   p04_scope.run();        echo ""
   p05_ownership.run();    echo ""
+  p05_move.run();         echo ""
   p06_functions.run();    echo ""
   p07_recursion.run();    echo ""
   p08_closures.run();     echo ""

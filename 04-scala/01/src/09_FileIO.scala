@@ -5,8 +5,8 @@ import java.io.PrintWriter
 
 @main
 def fileIoDemo(): Unit =
-  val inputPath = "src/data/numbers.txt"
-  val outputPath = "src/data/result.txt"
+  val inputPath = "01/src/data/numbers.txt"
+  val outputPath = "01/src/data/result.txt"
 
   // Чтение файла.
   val source = Source.fromFile(inputPath)

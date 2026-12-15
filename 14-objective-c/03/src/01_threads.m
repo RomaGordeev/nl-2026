@@ -1,4 +1,7 @@
 // Потоки NSThread и синхронизация: гонка данных, @synchronized, NSLock, NSCondition.
+// Несинхронизированный unsafeValue++ из нескольких потоков — гонка данных, т. е. неопределённое
+// поведение. Потеря инкрементов и разное от запуска к запуску число — лишь возможные проявления;
+// гарантий нет никаких (в том числе, что результат будет «почти правильным»).
 #import <Foundation/Foundation.h>
 
 static const int kThreads = 4, kIters = 200000;
@@ -16,7 +19,7 @@ static const int kThreads = 4, kIters = 200000;
 
 - (void)work {
     for (int i = 0; i < kIters; i++) {
-        self.unsafeValue++;                           // read-modify-write: гонка!
+        self.unsafeValue++;                           // read-modify-write без синхронизации: гонка данных (UB)!
         @synchronized (self) { self.syncValue++; }    // монитор на объекте
         [_lock lock];  self.lockValue++;  [_lock unlock];
     }

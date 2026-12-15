@@ -7,8 +7,8 @@ import java.io.PrintWriter
 
 @main
 def finalDemo(): Unit =
-  val inputPath = "src/data/numbers.txt"
-  val outputPath = "src/data/summary.txt"
+  val inputPath = "01/src/data/numbers.txt"
+  val outputPath = "01/src/data/summary.txt"
 
   val source = Source.fromFile(inputPath)
 

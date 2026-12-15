@@ -1,0 +1,6 @@
+FROM ruby:4.0.7
+
+WORKDIR /app
+COPY . .
+
+CMD ["ruby", "main.rb"]

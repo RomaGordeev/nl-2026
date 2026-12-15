@@ -1,14 +1,14 @@
-# Слайд 6. Запуск Julia
+# Слайд 6. Команды запуска
+# Рабочая папка для локального запуска и Docker: 08-Julia/01/src
 
-# Проверка версии
 julia --version
-
-# Запуск файла
-julia script.jl
-
-# Интерактивный REPL
+julia 08_hello.jl
+julia main.jl
 julia
 
-# REPL в Docker
-# (используем ветку 1.11, как в презентации)
+# Для Docker требуется файл 07_Dockerfile (в этой же папке):
+docker build -f 07_Dockerfile -t julia-app .
+docker run --rm julia-app
+
+# Интерактивный REPL (образ Julia 1.11 используется в презентации):
 docker run --rm -it julia:1.11

@@ -1,0 +1,4 @@
+# Отдельная сигнатура RBS для статического анализа.
+class Object
+  def first: [T] (Array[T] items) -> T?
+end

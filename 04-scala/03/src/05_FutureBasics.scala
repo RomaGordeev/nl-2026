@@ -1,4 +1,4 @@
-import scala.concurrent.{Future, Await}
+import scala.concurrent.{Future, Await, blocking}
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.duration.*
 
@@ -6,7 +6,8 @@ import scala.concurrent.duration.*
 def futureBasicsDemo(): Unit =
 
   def slowSquare(x: Int): Future[Int] = Future {
-    Thread.sleep(500)
+    // Учебная имитация медленной операции с блокировкой рабочего потока.
+    blocking { Thread.sleep(500) }
     x * x
   }
 

@@ -1,0 +1,14 @@
+cabal-version: 2.4
+name: lecture02
+version: 0.1.0.0
+build-type: Simple
+
+executable modules-demo
+  hs-source-dirs: src
+  main-is: p05_modules.hs
+  other-modules:
+    Lecture.Safe
+    Lecture.Money
+  build-depends: base >=4.15 && <5
+  default-language: Haskell2010
+  ghc-options: -Wall

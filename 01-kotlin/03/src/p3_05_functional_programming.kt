@@ -1,22 +1,17 @@
 // Слайд 6: Функционально-ориентированное программирование (ФП)
 
-// Функция высшего порядка: принимает другую функцию (операцию) как параметр
-fun applyOperation(x: Int, y: Int, operation: (Int, Int) -> Int): Int {
-    return operation(x, y)
-}
+fun applyOp(x: Int, y: Int, op: (Int, Int) -> Int): Int = op(x, y)
 
 fun main() {
-    // 1. Передача лямбда-выражения в функцию высшего порядка
-    val product = applyOperation(6, 7) { a, b -> a * b }
-    println("Произведение: $product")
+    val product = applyOp(6, 7) { a, b -> a * b }
+    println("Произведение: $product") // 42
 
-    // 2. Декларативный конвейер обработки неизменяемой коллекции
-    val salaries = listOf(45_000, 120_000, 85_000, 150_000, 60_000)
+    // List — read-only интерфейс; filter/map создают новые списки, не меняя исходный
+    val salaries = listOf(45_000, 120_000, 90_000)
+    val bonusFund = salaries
+        .filter { it >= 80_000 }
+        .map { (it * 0.15).toInt() }
+        .fold(0) { acc, b -> acc + b }
 
-    val totalHighSalaryBonus = salaries
-        .filter { it >= 80_000 }          // Оставляем высокие оклады
-        .map { (it * 0.15).toInt() }      // Вычисляем 15% бонус
-        .fold(0) { acc, bonus -> acc + bonus } // Суммируем
-
-    println("Суммарный бонусный фонд: $totalHighSalaryBonus")
+    println("Бонусный фонд: $bonusFund") // 31500
 }

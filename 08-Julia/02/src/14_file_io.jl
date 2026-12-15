@@ -1,17 +1,16 @@
-# Слайд 14. Работа с файлами
+# Слайд 14. Работа с файлами без изменения пользовательских файлов.
+# mktemp() создаёт временный файл и удаляет его после блока.
 
-path = joinpath(@__DIR__, "data.txt")
-
-open(path, "w") do io
+mktemp() do path, io
     println(io, "Hello, Julia!")
+    flush(io)
+
+    println("Чтение всего файла:")
+    text = read(path, String)
+    print(text)
+
+    println("Построчно:")
+    for line in eachline(path)
+        println(line)
+    end
 end
-
-text = read(path, String)
-println(text)
-
-println("Построчно:")
-for line in eachline(path)
-    println(line)
-end
-
-rm(path; force=true)

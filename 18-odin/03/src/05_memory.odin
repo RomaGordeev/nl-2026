@@ -10,7 +10,7 @@ main :: proc() {
     fmt.println("copy:", copy_of_array)
 
     ptr := new(int)
-    defer delete(ptr) // явное освобождение выделенной памяти
+    defer free(ptr) // освобождение указателя, выделенного через new
     ptr^ = 42
     fmt.println("pointer value:", ptr^)
 }

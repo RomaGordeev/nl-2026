@@ -1,0 +1,5 @@
+2026-01-15 10:02:11 INFO  service started
+2026-01-15 10:03:47 ERROR file not found: config.yml
+2026-01-15 10:04:02 INFO  retry scheduled in 5s
+2026-01-15 10:05:19 ERROR timeout while connecting to database
+2026-01-15 10:06:33 INFO  shutdown

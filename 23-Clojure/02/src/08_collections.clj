@@ -1,0 +1,10 @@
+;; 08. Коллекции: вложенные данные
+(def m {:user {:name "Аня"} :count 1})
+(println (update m :count inc))
+(println (assoc-in m [:user :name] "Боб"))
+(println (get-in m [:user :name]))
+(println (group-by even? [1 2 3 4 5]))
+(println (frequencies "hello"))
+(println (merge-with + {:a 1 :b 2} {:a 10}))
+(println "исходная карта не изменилась:" m)
+(println (sorted-map :b 2 :a 1))

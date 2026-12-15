@@ -1,22 +1,25 @@
-// Слайд 3: Параллельные вычисления и потокобезопасная синхронизация
-import java.util.concurrent.CompletableFuture
+// Слайд 3: Параллельные вычисления (async/await), диспетчеры и синхронизация
+// Запуск (CLI):
+//   kotlinc src/p3_02_async_dispatchers.kt -cp libs/kotlinx-coroutines-core-jvm-1.11.0.jar -include-runtime -d p3_02.jar
+//   java -cp "p3_02.jar:libs/kotlinx-coroutines-core-jvm-1.11.0.jar" P3_02_async_dispatchersKt
+import kotlinx.coroutines.*
 import java.util.concurrent.atomic.AtomicInteger
 
-fun main() {
-    // 1. Потокобезопасный атомарный счётчик для конкурентной среды
-    val completedTasks = AtomicInteger(0)
+fun main() = runBlocking {
+    val counter = AtomicInteger(0)
 
-    // 2. Параллельный запуск задач на общем пуле потоков (аналог async/await)
-    val taskA = CompletableFuture.supplyAsync {
-        completedTasks.incrementAndGet()
-        120 // Результат расчёта A
+    val taskA = async(Dispatchers.Default) {
+        delay(50)
+        counter.incrementAndGet()
+        120
     }
-    val taskB = CompletableFuture.supplyAsync {
-        completedTasks.incrementAndGet()
-        80  // Результат расчёта B
+    val taskB = async(Dispatchers.Default) {
+        delay(50)
+        counter.incrementAndGet()
+        80
     }
 
-    val total = taskA.join() + taskB.join()
-    println("Сумма параллельных задач: $total")
-    println("Выполнено потокобезопасных операций: ${completedTasks.get()}")
+    val total = taskA.await() + taskB.await()
+    println("Сумма: $total")
+    println("Выполнено задач: ${counter.get()}")
 }

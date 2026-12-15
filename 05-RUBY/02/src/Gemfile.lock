@@ -1,0 +1,13 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    colorize (1.1.0)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  colorize (= 1.1.0)
+
+BUNDLED WITH
+   4.0.0

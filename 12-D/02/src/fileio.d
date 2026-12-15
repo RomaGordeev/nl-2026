@@ -1,4 +1,4 @@
-import std.stdio;
+import std.stdio : writeln;
 import std.file : write, readText;
 
 void main()

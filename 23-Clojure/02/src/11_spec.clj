@@ -1,0 +1,8 @@
+;; 11. clojure.spec: описание формы данных (аналог обобщённых типов)
+(require '[clojure.spec.alpha :as s])
+(s/def ::age (s/and int? #(<= 0 % 150)))
+(println (s/valid? ::age 20))
+(println (s/valid? ::age -1))
+(s/explain ::age -1)
+(println (s/valid? (s/coll-of int? :kind vector?) [1 2 3]))
+(println (s/valid? (s/coll-of int? :kind vector?) [1 "a"]))

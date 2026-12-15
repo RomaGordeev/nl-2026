@@ -42,17 +42,16 @@ Path inputFile = Path.of('data/access.log')
 
 ExecutorService executor = Executors.newFixedThreadPool(2)
 List<Future<LogEntry>> futures = []
-
-inputFile.eachLine('UTF-8') { line, number ->
-    futures << executor.submit({
-        parseLogLine(line, number)
-    } as Callable<LogEntry>)
-}
-
 def entries = []
 def errors = []
 
 try {
+    inputFile.eachLine('UTF-8') { line, number ->
+        futures << executor.submit({
+            parseLogLine(line, number)
+        } as Callable<LogEntry>)
+    }
+
     futures.each { future ->
         try {
             entries << future.get()

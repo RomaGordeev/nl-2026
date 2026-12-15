@@ -83,9 +83,9 @@ pub fn build(b: *std.Build) void {
 
     // --- Скелет: общий прогон успешных демонстраций ------------
     // Подряд, а не параллельно: порядок вывода соответствует
-    // порядку разделов конспекта. 15_sets.zig и negative/ исключены.
+    // порядку разделов конспекта. negative/ исключён: там ожидаются ошибки.
     const run_all = b.step("run-all",
-        "Запуск всех успешных демонстраций подряд (кроме 15_sets.zig и negative/)");
+        "Запуск всех успешных демонстраций подряд (кроме negative/)");
 
     const all_files = [_][]const u8{
         "01_errors.zig",
@@ -102,6 +102,7 @@ pub fn build(b: *std.Build) void {
         "12_arraylist.zig",
         "13_maps.zig",
         "14_stringmap.zig",
+        "15_sets.zig",
         "16_wordcount.zig",
         "19_public_api.zig",
     };
@@ -121,7 +122,7 @@ pub fn build(b: *std.Build) void {
 
     // --- Скелет: общий прогон тестов ---------------------------
     const test_all = b.step("test-all",
-        "Прогон тестов всех примеров (кроме 15_sets.zig и negative/)");
+        "Прогон тестов всех примеров (кроме negative/)");
 
     var prev_test: ?*std.Build.Step = null;
     for (all_files) |path| {

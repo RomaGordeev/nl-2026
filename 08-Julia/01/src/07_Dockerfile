@@ -1,6 +1,4 @@
 FROM julia:1.11
-
 WORKDIR /app
 COPY . .
-
 CMD ["julia", "main.jl"]

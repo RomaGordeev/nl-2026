@@ -1,5 +1,5 @@
 // Списки захвата замыканий: [weak self]
-// Команда: swift -swift-version 6 code_3/closure_captures.swift
+// Команда: swift -swift-version 6 src/closure_captures.swift
 
 final class Loader {
     let name: String

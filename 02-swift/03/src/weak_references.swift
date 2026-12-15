@@ -1,5 +1,5 @@
 // Слабые ссылки и разрыв циклов владения
-// Команда: swift -swift-version 6 code_3/weak_references.swift
+// Команда: swift -swift-version 6 src/weak_references.swift
 
 final class Node {
     let name: String

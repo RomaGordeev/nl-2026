@@ -11,6 +11,10 @@ func release(_ h: consuming FileHandle) {
     h.close()
 }
 
-let handle = FileHandle(id: 7)
-release(handle)        // владение передано, handle больше недоступен
-// release(handle)     // ошибка: значение уже потреблено
+func demo() {
+    let handle = FileHandle(id: 7)
+    release(handle)        // владение передано, handle больше недоступен
+    // release(handle)     // ошибка: значение уже потреблено
+}
+
+demo()

@@ -36,8 +36,9 @@
 
 Пакет демонстрирует разделение программы на библиотечный модуль `DemoCore` и исполняемый модуль `DemoCLI`.
 
-Расположение в репозитории: `02/src/package_demo/`
+Расположение в репозитории: `02-swift/02/package_demo/`
 
 Команда запуска из корня `02-swift`:
 ```bash
-swift run --package-path 02/src/package_demo DemoCLI
+swift run --package-path 02/package_demo DemoCLI
+```

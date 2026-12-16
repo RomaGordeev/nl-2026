@@ -15,5 +15,5 @@ func take(_ t: consuming Token) {
 
 let token = Token(id: 1)
 inspect(token)   // borrowing: token остаётся владельцем
-take(token)      // consuming: владение передано
-// inspect(token) // ошибка: token уже потреблён
+take(token)      // take получает собственное значение
+inspect(token)   // Token копируемый, поэтому token по-прежнему доступен

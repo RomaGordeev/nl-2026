@@ -16,7 +16,7 @@ struct Clamped {
 }
 
 struct Settings {
-    @Clamped(0...100) var volume: Int
+    @Clamped var volume: Int
     init(volume: Int) {
         self._volume = Clamped(wrappedValue: volume, 0...100)
     }

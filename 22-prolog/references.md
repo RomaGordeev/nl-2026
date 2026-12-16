@@ -23,3 +23,12 @@
 - [library(readutil)](https://www.swi-prolog.org/pldoc/man?section=readutil) — чтение строк и файлов.
 - [PlUnit](https://www.swi-prolog.org/pldoc/doc_for?object=section%28%27packages/plunit.html%27%29) — автоматическое тестирование.
 
+## Презентация 03. Специальные возможности, память, потоки
+
+- [DCG](https://www.swi-prolog.org/pldoc/man?section=DCG) — Definite Clause Grammar
+- [Memory Management](https://www.swi-prolog.org/pldoc/man?section=memory) — garbage_collect
+- [Create And Join Threads](https://www.swi-prolog.org/pldoc/man?section=threadcreate) — thread_create, thread_join
+- [Engine Resource Usage](https://www.swi-prolog.org/pldoc/man?section=engine-resources) — ресурсы движка Prolog
+- [Versions](https://www.swi-prolog.org/versions.md) — информация о версиях и ветках развития
+
+

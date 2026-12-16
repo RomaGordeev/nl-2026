@@ -5,7 +5,8 @@ parse_test() -> ?assertEqual({ok,42}, t24_data:parse_int(<<"42">>)).
 bad_input_test() -> ?assertMatch({error,_}, t24_data:parse_int(<<"x">>)).
 zero_test() -> ?assertEqual({error,zero_division}, t24_data:divide(1, 0)).
 float_zero_test() -> ?assertEqual({error,zero_division}, t24_data:divide(1, 0.0)).
-exception_test() -> ?assertError(badarg, binary_to_integer(<<"x">>)).
+exception_test() -> assert_invalid_integer(<<"x">>).
+assert_invalid_integer(Bin) -> ?assertError(badarg, binary_to_integer(Bin)).
 collections_test() ->
     C = t24_data:collections(),
     ?assertEqual([1,4,9], maps:get(squares,C)),

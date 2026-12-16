@@ -1,5 +1,5 @@
 // async/await: приостановка без блокировки потока
-// Команда: swiftc -swift-version 6 -parse-as-library code_3/async_await.swift -o .build/async_await && ./.build/async_await
+// Команда: swiftc -swift-version 6 -parse-as-library src/async_await.swift -o .build/async_await && ./.build/async_await
 
 func loadTitle() async -> String {
     "Swift"

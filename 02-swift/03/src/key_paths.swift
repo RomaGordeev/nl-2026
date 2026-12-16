@@ -1,5 +1,5 @@
 // Key paths: типобезопасная адресация свойств
-// Команда: swift -swift-version 6 code_3/key_paths.swift
+// Команда: swift -swift-version 6 src/key_paths.swift
 
 struct Student {
     let name: String

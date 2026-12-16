@@ -1,5 +1,5 @@
 // Конкурентность vs параллелизм
-// Команда: swiftc -swift-version 6 -parse-as-library code_3/parallelism.swift -o .build/parallelism && ./.build/parallelism
+// Команда: swiftc -swift-version 6 -parse-as-library src/parallelism.swift -o .build/parallelism && ./.build/parallelism
 
 @main
 struct Demo {

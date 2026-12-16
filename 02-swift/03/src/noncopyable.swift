@@ -1,19 +1,16 @@
-// Некопируемые типы: ~Copyable
-// Команда: swift -swift-version 6 code_3/noncopyable.swift
+// Некопируемые типы: ~Copyable и перенос владения
+// Команда: swift -swift-version 6 src/noncopyable.swift
 
-struct FileDescriptor: ~Copyable {
-    let raw: Int32
-    consuming func close() {
-        print("закрываю дескриптор \(raw)")
-    }
-    deinit {
-        print("deinit для \(raw)")
-    }
+struct FileHandle: ~Copyable {
+    let id: Int
+    deinit { print("закрываю дескриптор \(id)") }
+    consuming func close() { print("close \(id)") }
 }
 
-func use() {
-    let descriptor = FileDescriptor(raw: 42)
-    descriptor.close()
+func release(_ h: consuming FileHandle) {
+    h.close()
 }
 
-use()
+let handle = FileHandle(id: 7)
+release(handle)        // владение передано, handle больше недоступен
+// release(handle)     // ошибка: значение уже потреблено

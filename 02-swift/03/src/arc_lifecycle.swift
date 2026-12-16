@@ -1,5 +1,5 @@
 // Время жизни объекта: ARC и deinit
-// Команда: swift -swift-version 6 code_3/arc_lifecycle.swift
+// Команда: swift -swift-version 6 src/arc_lifecycle.swift
 
 final class Resource {
     let name: String

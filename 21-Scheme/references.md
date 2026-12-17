@@ -5,8 +5,20 @@
 - [Запуск R5RS в Racket](https://docs.racket-lang.org/r5rs/running.html) — интерпретатор и DrRacket.
 - [plt-r5rs](https://docs.racket-lang.org/r5rs/plt-r5rs.html) — командная строка и особенности реализации.
 - [Scheme и Racket](https://docs.racket-lang.org/guide/standards.html) — границы совместимости.
+- [Модули Racket](https://docs.racket-lang.org/guide/Module_Syntax.html) — устройство модулей, импорт через `require` и экспорт через `provide`.
+- [Конкурентность в Racket](https://docs.racket-lang.org/guide/concurrency.html) — потоки и синхронизация.
+- [Параллелизм в Racket](https://docs.racket-lang.org/guide/parallelism.html) — параллельные потоки, futures и places.
+- [Устройство Racket CS](https://docs.racket-lang.org/inside/cs-overview.html) — ядро Chez Scheme и управление памятью.
 
-Ссылки проверены при подготовке 28 ноября 2026 года. Основные пояснения находятся непосредственно в исходниках.
+Основные пояснения к примерам находятся в исходниках.
+
+## Презентации
+
+| Доклад | PowerPoint | PDF |
+|---|---|---|
+| 01. Основы языка и модель вычисления | [01.pptx](01/01.pptx) | [01.pdf](01/01.pdf) |
+| 02. Данные, замыкания и память | [02.pptx](02/02.pptx) | [02.pdf](02/02.pdf) |
+| 03. Макросы, управление выполнением и ввод данных | [03.pptx](03/03.pptx) | [03.pdf](03/03.pdf) |
 
 
 # Примеры кода к презентациям по Scheme
@@ -48,7 +60,7 @@
 
 ## Запуск
 
-Для запуска из корневой папки нужен [Racket](https://download.racket-lang.org/) с `plt-r5rs` в `PATH`.
+Установите [Racket](https://download.racket-lang.org/) и убедитесь, что `plt-r5rs` доступен в `PATH`. Откройте терминал в корне проекта, где находятся этот файл и папки `01`, `02` и `03`.
 
 ```powershell
 plt-r5rs 01/src/01_syntax.scm

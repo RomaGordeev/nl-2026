@@ -1,0 +1,6 @@
+{application, team24_erlang,
+ [{description, "Team 24 Erlang examples"},
+  {vsn, "1.0.0"},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {modules, []}]}.
